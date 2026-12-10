@@ -5,7 +5,7 @@ import { CatalogPage } from '@/components/product/CatalogPage';
 export const metadata: Metadata = {
   title: 'All Subscriptions',
   description:
-    'Netflix, Spotify, Canva Pro, YouTube Premium, Gemini AI, Crunchyroll and more premium subscriptions in Bangladesh.',
+    'Netflix, Spotify, Canva Pro, YouTube Premium, Gemini AI and more premium subscriptions in Bangladesh.',
 };
 
 export default async function SubscriptionsPage({
