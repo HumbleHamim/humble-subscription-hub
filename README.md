@@ -1,110 +1,130 @@
 # Humble Subscription Hub
 
-A full-store frontend replica of `dopaminedropsbd.com`, rebranded as **Humble Subscription Hub**. Built with the real scraped catalog, images, pricing plans and variants.
+A fast, dark-mode online store for digital subscriptions and gadgets, with a built-in admin panel so the owner can manage everything without touching code.
 
-## Stack
+**Live site:** https://humblesubscriptionhub.pages.dev
 
-- Next.js 16 (App Router, Turbopack)
-- React 19 + TypeScript
-- Tailwind CSS v4
-- `lucide-react` icons
+![Next.js](https://img.shields.io/badge/Next.js-16-black) ![React](https://img.shields.io/badge/React-19-149eca) ![Tailwind](https://img.shields.io/badge/Tailwind-4-38bdf8) ![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20Firestore-ffca28) ![Hosting](https://img.shields.io/badge/Hosted%20on-Cloudflare%20Pages-f38020)
 
-## Run
+## Highlights
+
+- **Static and fast.** The whole storefront is pre-built (Next.js static export) and served from Cloudflare's edge, so pages load instantly and hosting is free.
+- **Dark by default.** A calm near-black theme with a green accent, plus a light-mode button in the header. No gradients, no clutter.
+- **Admin panel at `/admin`.** Sign in with an admin account and manage the store from your phone or computer:
+  - **Products:** add, edit, hide, delete, upload photos, import the starter catalog.
+  - **Categories:** rename, hide, reorder, add with a photo, delete.
+  - **Pages:** edit the text of About, Our Story, How to Order, Shipping, Refund Policy, Privacy and Terms.
+  - **Content:** store name, tagline, contact details, social links, announcement bar, menu and footer links.
+  - **Customers:** see who has registered.
+  - **Publish to website:** one button rebuilds the live site with your changes.
+- **Customer accounts.** Register and sign in with Firebase Authentication; wishlist, cart and profile pages.
+- **Mobile first.** Responsive layout, WhatsApp chat button and a mobile menu.
+
+## How it works
+
+```
+Admin panel (/admin)  ──save──▶  Firebase Firestore
+                                      │
+              "Publish to website"    │  Cloudflare Deploy Hook
+                                      ▼
+                    Cloudflare Pages build
+                    1. scripts/sync-products.mjs pulls products, categories,
+                       settings and pages from Firestore into data/*.json
+                    2. next build creates the static site in out/
+                                      ▼
+                         https://humblesubscriptionhub.pages.dev
+```
+
+The sync step is safe by design: if Firebase is unreachable or empty, the build keeps the committed JSON files, so the store never ends up blank.
+
+## Tech stack
+
+| Part | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript |
+| Styling | Tailwind CSS v4, design tokens in `app/globals.css` |
+| Backend | Firebase Authentication (email/password) and Firestore |
+| Hosting | Cloudflare Pages (build `npm run build`, output `out`) |
+| Icons | `lucide-react` |
+
+## Getting started
+
+Requirements: Node.js 22 or newer.
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+cp .env.example .env.local   # then fill in your Firebase web config
+npm run dev                  # http://localhost:3000
 ```
+
+Without Firebase settings the store still runs from the committed data; only the admin panel and sign-in need Firebase.
 
 Production build:
 
 ```bash
-npm run build
-npm start
+npm run build                # runs the Firestore sync, then next build -> out/
 ```
 
-## What's included
+### Setting up Firebase
 
-| Area | Routes |
-| --- | --- |
-| Home | `/` — categories, popular subscriptions, popular products, why choose us |
-| Catalog | `/product`, `/subscriptions`, `/product/category/[slug]` |
-| Product detail | `/product/[slug]` — gallery, variants, plans, tabs, reviews, related |
-| Commerce | `/cart`, `/checkout` (order success screen) |
-| Account | `/login`, `/register`, `/profile` (orders / wishlist / account tabs) |
-| Community | `/aura-leaderboard` |
-| Content | `/about`, `/story`, `/contact`, `/guide`, `/shipping`, `/refund-policy`, `/privacy`, `/terms` |
-| Fallback | `not-found.tsx` |
+Full walkthrough in [`docs/firebase-setup.md`](docs/firebase-setup.md). In short:
 
-## Demo behaviour
+1. Create a Firebase project, enable **Email/Password** sign-in and create a **Firestore** database.
+2. Paste the contents of [`firestore.rules`](firestore.rules) into Firestore → Rules and publish.
+3. Create your account on the site, then add a document at `admins/<your-uid>` in the Firestore console. That is what makes an account an admin.
+4. Add the `NEXT_PUBLIC_FIREBASE_*` values from `.env.example` as environment variables in Cloudflare Pages.
 
-Everything is client-side — there is no backend, database or payment gateway.
+### Deploying on Cloudflare Pages
 
-| Feature | Storage key |
-| --- | --- |
-| Cart | `humble.cart.v1` |
-| Wishlist | `humble.wishlist.v1` |
-| Signed-in user | `humble.user.v1` |
-| Orders | `humble.orders.v1` |
+1. Connect this GitHub repository to a Cloudflare Pages project.
+2. Build command `npm run build`, output directory `out`, production branch `main`.
+3. Add the Firebase environment variables.
+4. Create a **Deploy Hook** and paste its URL into the admin panel (any admin tab → Publish to website). Keep that URL private.
 
-- **Login / register** accept any email and password; a display name is derived from the email (or the name you enter). Details never leave the browser.
-- **Promo code:** `HUMBLE10` — 10% off, capped at ৳300.
-- **Delivery:** free over ৳3,000; otherwise ৳60 inside Dhaka, ৳120 outside.
-- **Payments:** bKash, Nagad or cash on delivery (no real charge).
-- **Aura points:** 1 per ৳10 spent + 25 per order; signed-in users appear on the leaderboard.
+Pull requests are also built by the GitHub Actions workflow in `.github/workflows/deploy.yml`, so a broken change shows up as a red check before it reaches the live site.
 
-## Catalog data
-
-The real catalog is scraped into JSON and images are stored locally:
-
-- `data/products.json` — 68 products (9 digital subscriptions, 59 physical products) with prices, compare prices, plans, variants, features and reviews.
-- `data/categories.json` — 10 categories with counts and images.
-- `public/uploads/` — 285 local product images.
-
-Re-scrape from the source site at any time:
-
-```bash
-npm run scrape
-```
-
-> `scripts/scrape.mjs` reads cached rendered HTML from `C:/Users/GIGABYTE/AppData/Local/Temp/opencode` and downloads image assets. Update the `STORE` and `TEMP` constants if the source or cache location changes.
-
-## QA scripts
-
-Headless-Chrome checks driven over the DevTools protocol (requires the dev server running):
-
-```bash
-node scripts/qa.mjs        # overflow, broken images, console errors at 4 breakpoints
-node scripts/qa-flow.mjs   # cart → wishlist → promo → checkout → login → logout → search
-node scripts/qa-layout.mjs # responsive grid, carousel, drawer, detail, leaderboard checks
-```
-
-The QA scripts use a temporary profile directory and write `qa-results.json` in the project root.
-Set `CHROME_PATH` when Chrome or Chromium is not installed in a standard location, `BASE` to test
-another running server, or `QA_OUTPUT` to choose a different results file. Ports can be overridden
-with `QA_QA_PORT`, `QA_FLOW_PORT`, and `QA_LAYOUT_PORT`.
-
-## Structure
+## Project structure
 
 ```
-app/                    routes + global layout/styles
+app/                 routes, layout and global styles (incl. /admin)
 components/
-  auth/                 shared auth shell and fields
-  content/              shared long-form page layout
-  home/                 home sections and carousel
-  layout/               announcement bar, header, footer, mobile nav, WhatsApp
-  product/              product card, catalog listing, product detail
-  store/                localStorage store provider (cart, wishlist, user, orders)
-  ui/                   logo, rating, section heading, empty state, social icons
-data/                   scraped catalog JSON
-lib/                    types, data helpers, site constants
-public/uploads/         product images
-scripts/                scraper and QA scripts
+  admin/             products, categories, pages, site settings, publish panel
+  auth/ content/ home/ layout/ product/ store/ ui/
+data/                JSON the storefront is built from (synced from Firestore)
+  *-seed.json        permanent starter catalog and categories for "Import"
+  pages-defaults.json  original text of the information pages
+docs/                setup guides
+lib/                 Firebase, admin data layer, constants, page helpers
+scripts/             sync-products.mjs (build-time sync) and QA scripts
+firestore.rules      database security rules
 ```
 
-## Notes for future changes
+Handy places to know:
 
-- Design tokens live in `app/globals.css` (`--color-theme-primary`, `--color-navy`, …).
-- Brand copy, contact details and navigation are in `lib/constants.ts`.
-- Products are read at build time from `data/products.json` via `lib/data.ts`.
-- Prices are server-rendered from JSON; cart and checkout totals are computed client-side.
+- Brand text, contact details and menus default in `lib/constants.ts`, and are overridden by whatever you save in the admin's **Content** tab.
+- Products, categories and pages are read at build time from `data/*.json`.
+
+## Security notes
+
+- The Firebase web config is a public identifier, not a secret; access is controlled by `firestore.rules`.
+- Only accounts with a document in `admins/` can write to the database, and that document can only be created from the Firebase console.
+- Never commit `.env.local`, service-account keys or the Cloudflare deploy hook URL.
+
+## Status and roadmap
+
+Working today: storefront, dark/light theme, customer accounts, full admin panel, publish button.
+
+Still a demo: the cart and checkout run in the browser only (no real payment or order record yet). Planned next:
+
+- [ ] Real order flow: cart total, choose a payment method, show the owner's payment number, enter the transaction ID, and notify the owner (and WhatsApp).
+- [ ] Orders tab in the admin to review and confirm orders.
+- [ ] A new name and look for the loyalty points feature.
+- [ ] Replace the starter products and photos with the store's own.
+
+## Optional QA scripts
+
+Headless-Chrome checks that need the dev server running: `node scripts/qa.mjs`, `scripts/qa-flow.mjs` and `scripts/qa-layout.mjs`. Set `CHROME_PATH` if Chrome is in a non-standard location.
+
+## License
+
+All rights reserved by the owner, unless a license file is added.
