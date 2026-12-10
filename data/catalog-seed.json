@@ -3509,58 +3509,6 @@
     "reviews": []
   },
   {
-    "id": 56,
-    "slug": "Crunchyroll",
-    "name": "Official Crunchyroll Subscription | Pin Lock Profile",
-    "description": "Enjoy Everything Official. You will get your own private profile with pin lock facility. One device at a time only.",
-    "image": "/uploads/fefff042-e5c7-4e62-9973-75aad7bc152c.webp",
-    "gallery": [
-      "/uploads/fefff042-e5c7-4e62-9973-75aad7bc152c.webp"
-    ],
-    "isPhysicalProduct": false,
-    "stock": 47,
-    "rating": 0,
-    "reviewsCount": 0,
-    "price": 120,
-    "comparePrice": null,
-    "tag": "crunchyroll",
-    "youtubeVideoUrl": null,
-    "category": {
-      "name": "Digital Subscriptions",
-      "slug": "subscriptions"
-    },
-    "features": [
-      "Pin Lock Facility",
-      "Private Account",
-      "Official Subscription",
-      "Non Stop Streaming"
-    ],
-    "pricingOptions": [
-      {
-        "type": "monthly",
-        "price": 120,
-        "durationDays": 30
-      },
-      {
-        "type": "threeMonth",
-        "price": 345,
-        "durationDays": 90
-      },
-      {
-        "type": "sixMonth",
-        "price": 630,
-        "durationDays": 180
-      },
-      {
-        "type": "yearly",
-        "price": 1188,
-        "durationDays": 360
-      }
-    ],
-    "variations": [],
-    "reviews": []
-  },
-  {
     "id": 22,
     "slug": "Youtube-Bangladesh-Dopaminedrops",
     "name": "Youtube + YT Music Premium Subscription | Personal Account Access.",
