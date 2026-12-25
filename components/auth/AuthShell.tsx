@@ -10,7 +10,7 @@ import { site } from '@/lib/constants';
 const perks = [
   { icon: Zap, text: 'Instant activation on every subscription' },
   { icon: ShieldCheck, text: 'Genuine access with warranty support' },
-  { icon: Sparkles, text: 'Aura points on every order you place' },
+  { icon: Sparkles, text: 'Humble Points on every order you place' },
 ];
 
 export function AuthShell({

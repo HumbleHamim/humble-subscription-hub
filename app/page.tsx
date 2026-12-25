@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { getPopularProducts, getSubscriptions } from '@/lib/data';
+import { categories, getPopularProducts, getSubscriptions } from '@/lib/data';
 import { CategoryCarousel } from '@/components/home/CategoryCarousel';
 import { SubscriptionCarousel } from '@/components/home/SubscriptionCarousel';
 import { WhyChooseUs } from '@/components/home/WhyChooseUs';
@@ -13,9 +13,19 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white text-[#1b1e1d]">
-      <CategoryCarousel />
-      <SubscriptionCarousel products={subscriptions} />
+      {categories.length > 0 ? <CategoryCarousel /> : null}
+      {subscriptions.length > 0 ? <SubscriptionCarousel products={subscriptions} /> : null}
 
+      {popularProducts.length === 0 && subscriptions.length === 0 ? (
+        <section className="py-16 text-center">
+          <div className="site-container">
+            <h1 className="text-2xl font-black uppercase tracking-tight sm:text-3xl">Our store is getting ready</h1>
+            <p className="mx-auto mt-3 max-w-md text-sm text-gray-500">New products are coming soon. Message us on WhatsApp and we will help you find what you need.</p>
+          </div>
+        </section>
+      ) : null}
+
+      {popularProducts.length > 0 ? (
       <section
         id="physical-products"
         className="scroll-mt-20 py-10 sm:py-12 lg:py-14"
@@ -44,6 +54,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      ) : null}
 
       <WhyChooseUs />
     </div>

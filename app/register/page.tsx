@@ -38,7 +38,7 @@ export default function RegisterPage() {
   return (
     <AuthShell
       title="Create your account"
-      subtitle="Save your details, track orders and earn Aura points on every purchase."
+      subtitle="Save your details, track orders and earn Humble Points on every purchase."
       footer={
         <>
           Already have an account?{' '}

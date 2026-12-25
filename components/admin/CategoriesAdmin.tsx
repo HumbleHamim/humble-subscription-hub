@@ -170,7 +170,8 @@ export function CategoriesAdmin() {
 
       {items && items.length === 0 ? (
         <div className="mb-4 rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center">
-          <p className="text-sm text-slate-500">No categories in the database yet.</p>
+          <p className="text-sm text-slate-500">No categories yet. Add your first one below.</p>
+          {seedCategories.length > 0 ? (
           <button
             type="button"
             disabled={busy}
@@ -179,6 +180,7 @@ export function CategoriesAdmin() {
           >
             Import current categories
           </button>
+          ) : null}
         </div>
       ) : null}
 

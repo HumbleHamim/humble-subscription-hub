@@ -10,6 +10,7 @@ import {
 import { CatalogPage } from '@/components/product/CatalogPage';
 
 export function generateStaticParams() {
+  if (categories.length === 0) return [{ slug: '_empty' }];
   return categories.map((category) => ({ slug: category.slug }));
 }
 

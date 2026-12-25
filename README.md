@@ -11,7 +11,7 @@ A fast, dark-mode online store for digital subscriptions and gadgets, with a bui
 - **Static and fast.** The whole storefront is pre-built (Next.js static export) and served from Cloudflare's edge, so pages load instantly and hosting is free.
 - **Dark by default.** A calm near-black theme with a green accent, plus a light-mode button in the header. No gradients, no clutter.
 - **Admin panel at `/admin`.** Sign in with an admin account and manage the store from your phone or computer:
-  - **Products:** add, edit, hide, delete, upload photos, import the starter catalog.
+  - **Products:** add, edit, hide, delete, upload your own photos.
   - **Categories:** rename, hide, reorder, add with a photo, delete.
   - **Pages:** edit the text of About, Our Story, How to Order, Shipping, Refund Policy, Privacy and Terms.
   - **Content:** store name, tagline, contact details, social links, announcement bar, menu and footer links.
@@ -91,7 +91,7 @@ components/
   admin/             products, categories, pages, site settings, publish panel
   auth/ content/ home/ layout/ product/ store/ ui/
 data/                JSON the storefront is built from (synced from Firestore)
-  *-seed.json        permanent starter catalog and categories for "Import"
+  *-seed.json        empty starter lists (add your own products in /admin)
   pages-defaults.json  original text of the information pages
 docs/                setup guides
 lib/                 Firebase, admin data layer, constants, page helpers
@@ -118,8 +118,8 @@ Still a demo: the cart and checkout run in the browser only (no real payment or 
 
 - [ ] Real order flow: cart total, choose a payment method, show the owner's payment number, enter the transaction ID, and notify the owner (and WhatsApp).
 - [ ] Orders tab in the admin to review and confirm orders.
-- [ ] A new name and look for the loyalty points feature.
-- [ ] Replace the starter products and photos with the store's own.
+- [x] Loyalty points renamed to Humble Points.
+- [ ] Add the store's own products, photos and wording (all copied catalog content has been removed).
 
 ## Optional QA scripts
 

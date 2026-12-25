@@ -14,20 +14,7 @@ type Entry = {
 
 type Period = 'all' | 'month' | 'week';
 
-const base: Entry[] = [
-  { name: 'Tahmid Hasan', aura: 48250, orders: 64, badge: 'Streaming Royalty' },
-  { name: 'Nusrat Jahan', aura: 41780, orders: 58, badge: 'Aura Architect' },
-  { name: 'Rafid Chowdhury', aura: 38620, orders: 51, badge: 'Sub Slinger' },
-  { name: 'Sadia Islam', aura: 34210, orders: 47, badge: 'Playlist Queen' },
-  { name: 'Ayaan Rahman', aura: 31490, orders: 44, badge: 'Early Bird' },
-  { name: 'Mehjabin Noor', aura: 28930, orders: 39, badge: 'Binge Master' },
-  { name: 'Zarif Ahmed', aura: 26470, orders: 36, badge: 'Gadget Guru' },
-  { name: 'Farhan Kabir', aura: 24110, orders: 33, badge: 'Night Owl' },
-  { name: 'Ishrat Jahan', aura: 21780, orders: 30, badge: 'Trendsetter' },
-  { name: 'Shakib Al Hasan', aura: 19940, orders: 27, badge: 'All Rounder' },
-  { name: 'Sumaiya Akter', aura: 18320, orders: 25, badge: 'Aura Collector' },
-  { name: 'Nafis Iqbal', aura: 16750, orders: 23, badge: 'Deal Hunter' },
-];
+const base: Entry[] = [];
 
 const multipliers: Record<Period, number> = { all: 1, month: 0.34, week: 0.11 };
 
@@ -44,7 +31,7 @@ function rankColor(rank: number) {
   return 'bg-gray-100 text-[#1b1e1d]';
 }
 
-export default function AuraLeaderboardPage() {
+export default function LeaderboardPage() {
   const { user, orders } = useStore();
   const [period, setPeriod] = useState<Period>('all');
   const [query, setQuery] = useState('');
@@ -85,13 +72,13 @@ export default function AuraLeaderboardPage() {
       <section className="relative overflow-hidden bg-[#1b1e1d] py-12 text-white sm:py-16">
         <div className="site-container relative text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-theme-primary/40 bg-theme-primary/10 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-theme-primary">
-            <Sparkles className="h-3.5 w-3.5" /> Hall of Aura
+            <Sparkles className="h-3.5 w-3.5" /> Hall of Fame
           </span>
           <h1 className="mt-4 text-3xl font-black uppercase tracking-tight sm:text-4xl md:text-5xl">
-            Aura Leaderboard
+            Leaderboard
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-sm font-medium leading-relaxed text-[#a0a7a4] sm:text-base">
-            Every order you place builds your Aura. Top supporters unlock early access, exclusive
+            Every order you place earns you Humble Points. Top supporters unlock early access, exclusive
             discounts and bragging rights.
           </p>
 
@@ -152,7 +139,7 @@ export default function AuraLeaderboardPage() {
                   {entry.aura.toLocaleString()}
                 </p>
                 <p className="text-[9px] font-bold uppercase tracking-wider text-gray-400">
-                  Aura
+                  Points
                 </p>
                 <span className="mt-2 hidden truncate rounded-full bg-gray-50 px-2 py-1 text-[9px] font-bold text-gray-500 sm:block">
                   {entry.badge}
@@ -186,7 +173,7 @@ export default function AuraLeaderboardPage() {
             <div className="hidden grid-cols-[3rem_minmax(0,1fr)_5.5rem_4.5rem] gap-3 border-b border-gray-100 bg-gray-50/70 px-5 py-2.5 text-[10px] font-black uppercase tracking-wider text-gray-400 sm:grid">
               <span>Rank</span>
               <span>Supporter</span>
-              <span className="text-right">Aura</span>
+              <span className="text-right">Points</span>
               <span className="text-right">Orders</span>
             </div>
 
@@ -249,7 +236,7 @@ export default function AuraLeaderboardPage() {
                     {Math.round(myAura).toLocaleString()}
                   </p>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#a0a7a4]">
-                    Aura earned
+                    Points earned
                   </p>
                   <div className="mt-4 flex items-center justify-between rounded-xl bg-white/[0.08] px-3 py-2.5">
                     <span className="text-xs font-bold">Current rank</span>
@@ -280,16 +267,16 @@ export default function AuraLeaderboardPage() {
 
             <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
               <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#1b1e1d]">
-                <Zap className="h-4 w-4 text-theme-primary" /> How Aura works
+                <Zap className="h-4 w-4 text-theme-primary" /> How points work
               </h3>
               <ul className="mt-3 space-y-2.5 text-[11px] leading-relaxed text-gray-500">
                 <li className="flex gap-2">
                   <span className="mt-1 size-1.5 shrink-0 rounded-full bg-theme-primary" />
-                  Earn 1 Aura for every ৳10 you spend.
+                  Earn 1 point for every ৳10 you spend.
                 </li>
                 <li className="flex gap-2">
                   <span className="mt-1 size-1.5 shrink-0 rounded-full bg-theme-primary" />
-                  Get 25 bonus Aura each time you complete an order.
+                  Get 25 bonus points each time you complete an order.
                 </li>
                 <li className="flex gap-2">
                   <span className="mt-1 size-1.5 shrink-0 rounded-full bg-theme-primary" />
