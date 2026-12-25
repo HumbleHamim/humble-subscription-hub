@@ -83,7 +83,7 @@ export const site = {
 };
 
 const announcementDefaults = [
-  'ORDER TO INCREASE YOUR AURA 10,000+',
+  'EARN HUMBLE POINTS ON EVERY ORDER',
   'INSTANT ACTIVATION • 24/7 SUPPORT',
   'bKash & NAGAD ACCEPTED • NATIONWIDE DELIVERY',
 ];
@@ -92,7 +92,7 @@ const navLinkDefaults: NavLink[] = [
   { href: '/', label: 'HOME' },
   { href: '/subscriptions', label: 'SUBSCRIPTIONS' },
   { href: '/product', label: 'PRODUCTS' },
-  { href: '/aura-leaderboard', label: 'AURA LEADER BOARD' },
+  { href: '/aura-leaderboard', label: 'LEADERBOARD' },
 ];
 
 export const footerShopLinks = [

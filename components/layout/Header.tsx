@@ -144,7 +144,7 @@ export function Header() {
                     key={link.href}
                     href={link.href}
                     className={`group relative flex h-full items-center whitespace-nowrap text-[12px] font-extrabold tracking-wider transition-colors duration-200 ${
-                      link.label === 'AURA LEADER BOARD'
+                      link.href === '/aura-leaderboard'
                         ? 'text-amber-500 hover:text-amber-600'
                         : isActive(link.href)
                           ? 'text-theme-primary'

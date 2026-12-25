@@ -4,6 +4,8 @@ import { getProduct, getRelatedProducts, products } from '@/lib/data';
 import { ProductDetail } from '@/components/product/ProductDetail';
 
 export function generateStaticParams() {
+  // A static export needs at least one page; with an empty store this placeholder 404s.
+  if (products.length === 0) return [{ slug: '_empty' }];
   return products.map((product) => ({ slug: product.slug }));
 }
 

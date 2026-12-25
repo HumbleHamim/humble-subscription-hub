@@ -333,6 +333,7 @@ export function ProductsAdmin() {
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-black text-[#1b1e1d]">Products</h2>
         <div className="flex gap-2">
+          {catalog.length > 0 ? (
           <button
             type="button"
             disabled={importing}
@@ -341,6 +342,7 @@ export function ProductsAdmin() {
           >
             {importing ? 'Importing…' : 'Import current catalog'}
           </button>
+          ) : null}
           <button
             type="button"
             onClick={openNew}

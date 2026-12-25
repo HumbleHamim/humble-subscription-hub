@@ -44,7 +44,7 @@ export default function ProfilePage() {
       <EmptyState
         icon={<UserIcon className="h-10 w-10" strokeWidth={1.5} />}
         title="Please Sign In"
-        description="Sign in to view your orders, wishlist and Aura points."
+        description="Sign in to view your orders, wishlist and Humble Points."
         action={
           <div className="flex flex-wrap justify-center gap-3">
             <Link
@@ -124,7 +124,7 @@ export default function ProfilePage() {
             <div className="p-4 text-center sm:p-5">
               <p className="text-xl font-black text-[#1b1e1d] sm:text-2xl">{aura.toLocaleString()}</p>
               <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                Aura
+                Points
               </p>
             </div>
             <div className="p-4 text-center sm:p-5">
@@ -283,17 +283,17 @@ export default function ProfilePage() {
 
               <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
                 <h2 className="mb-4 flex items-center gap-2 text-sm font-black uppercase tracking-wider text-[#1b1e1d]">
-                  <Sparkles className="h-4 w-4 text-theme-primary" /> Aura Summary
+                  <Sparkles className="h-4 w-4 text-theme-primary" /> Points Summary
                 </h2>
                 <div className="rounded-2xl bg-[#1b1e1d] p-5 text-white">
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#a0a7a4]">
-                    Total Aura
+                    Total Points
                   </p>
                   <p className="mt-1 text-3xl font-black text-theme-primary">
                     {aura.toLocaleString()}
                   </p>
                   <p className="mt-2 text-[11px] leading-relaxed text-[#a0a7a4]">
-                    You earn 1 Aura for every ৳10 spent, plus 25 bonus Aura per order. Climb the
+                    You earn 1 point for every ৳10 spent, plus 25 bonus points per order. Climb the
                     leaderboard for early access drops.
                   </p>
                 </div>
