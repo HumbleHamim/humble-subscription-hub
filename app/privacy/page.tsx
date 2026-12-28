@@ -4,7 +4,7 @@ import { ContentPage } from '@/components/content/ContentPage';
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
-    'What information Humble Subscription Hub collects, how it is used, and the control you have over it.',
+    'What information Humble Store BD collects, how it is used, and the control you have over it.',
 };
 
 export default function PrivacyPage() {

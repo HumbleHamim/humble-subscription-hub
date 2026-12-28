@@ -4,7 +4,7 @@ import { ContentPage } from '@/components/content/ContentPage';
 export const metadata: Metadata = {
   title: 'Our Story',
   description:
-    'How Humble Subscription Hub grew from a small idea into a store for premium subscriptions and everyday tech in Bangladesh.',
+    'How Humble Store BD grew from a small idea into a store for premium subscriptions and everyday tech in Bangladesh.',
 };
 
 export default function StoryPage() {
@@ -31,7 +31,7 @@ export default function StoryPage() {
         {
           heading: 'Where we are now',
           paragraphs: [
-            'Today Humble Subscription Hub ships nationwide and activates subscriptions within minutes. We remain a small, hands-on team — the same people who answer your WhatsApp message also pack your order.',
+            'Today Humble Store BD ships nationwide and activates subscriptions within minutes. We remain a small, hands-on team — the same people who answer your WhatsApp message also pack your order.',
             'We are still growing, still adding categories and still keeping the promise we started with: honest prices, genuine access and support you can actually reach.',
           ],
         },

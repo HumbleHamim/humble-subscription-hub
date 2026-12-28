@@ -21,7 +21,7 @@ export async function generateMetadata({
     title: product.name,
     description:
       product.description?.slice(0, 155) ||
-      `Buy ${product.name} at Humble Subscription Hub with fast delivery across Bangladesh.`,
+      `Buy ${product.name} at Humble Store BD with fast delivery across Bangladesh.`,
     openGraph: {
       title: product.name,
       images: [{ url: product.image }],

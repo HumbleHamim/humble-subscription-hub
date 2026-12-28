@@ -24,7 +24,7 @@ export async function generateMetadata({
   if (!category) return { title: 'Category not found' };
   return {
     title: category.name,
-    description: `Shop ${category.name.toLowerCase()} at Humble Subscription Hub. Genuine products, honest prices and nationwide delivery.`,
+    description: `Shop ${category.name.toLowerCase()} at Humble Store BD. Genuine products, honest prices and nationwide delivery.`,
   };
 }
 

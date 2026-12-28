@@ -5,7 +5,7 @@ import { getPageOverride } from '@/lib/pages';
 export const metadata: Metadata = {
   title: 'How to Order',
   description:
-    'A step-by-step guide to ordering subscriptions and products from Humble Subscription Hub.',
+    'A step-by-step guide to ordering subscriptions and products from Humble Store BD.',
 };
 
 const steps = [
