@@ -4,7 +4,7 @@ export function FloatingWhatsApp() {
   return (
     <a
       href={`${site.whatsapp}?text=${encodeURIComponent(
-        'Hi Humble Subscription Hub, I need help with an order.',
+        'Hi Humble Store BD, I need help with an order.',
       )}`}
       target="_blank"
       rel="noopener noreferrer"

@@ -51,7 +51,7 @@ const stringList = (value: unknown, fallback: string[]): string[] => {
 };
 
 const siteDefaults = {
-  name: 'Humble Subscription Hub',
+  name: 'Humble Store BD',
   shortName: 'Humble',
   tagline: 'Premium subscriptions. Honest prices.',
   description:

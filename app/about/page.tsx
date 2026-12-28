@@ -4,7 +4,7 @@ import { ContentPage } from '@/components/content/ContentPage';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Humble Subscription Hub brings premium subscriptions and everyday tech to Bangladesh at honest prices.',
+    'Humble Store BD brings premium subscriptions and everyday tech to Bangladesh at honest prices.',
 };
 
 export default function AboutPage() {
@@ -17,7 +17,7 @@ export default function AboutPage() {
         {
           heading: 'Who we are',
           paragraphs: [
-            'Humble Subscription Hub is a Dhaka-based store built around a simple belief: great entertainment, tools and gadgets should not come with a premium markup. We started with a handful of streaming plans and grew into a full catalog of digital subscriptions and everyday tech.',
+            'Humble Store BD is a Dhaka-based store built around a simple belief: great entertainment, tools and gadgets should not come with a premium markup. We started with a handful of streaming plans and grew into a full catalog of digital subscriptions and everyday tech.',
             'Every order is handled by real people. From the moment you check out to the day your subscription renews, someone on our team is available to help.',
           ],
         },

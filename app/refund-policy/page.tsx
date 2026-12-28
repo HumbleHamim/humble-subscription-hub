@@ -4,7 +4,7 @@ import { ContentPage } from '@/components/content/ContentPage';
 export const metadata: Metadata = {
   title: 'Return & Refund Policy',
   description:
-    'How returns, replacements and refunds work at Humble Subscription Hub.',
+    'How returns, replacements and refunds work at Humble Store BD.',
 };
 
 export default function RefundPolicyPage() {

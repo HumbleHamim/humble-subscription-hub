@@ -5,7 +5,7 @@ import { CatalogPage } from '@/components/product/CatalogPage';
 export const metadata: Metadata = {
   title: 'All Products',
   description:
-    'Browse earbuds, neckbands, power banks, chargers, cables, headphones and accessories at Humble Subscription Hub.',
+    'Browse earbuds, neckbands, power banks, chargers, cables, headphones and accessories at Humble Store BD.',
 };
 
 export default async function ProductsPage({

@@ -4,7 +4,7 @@ import { ContentPage } from '@/components/content/ContentPage';
 export const metadata: Metadata = {
   title: 'Shipping & Delivery',
   description:
-    'Delivery timelines, charges and coverage for orders shipped by Humble Subscription Hub.',
+    'Delivery timelines, charges and coverage for orders shipped by Humble Store BD.',
 };
 
 export default function ShippingPage() {

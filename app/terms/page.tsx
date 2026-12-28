@@ -4,7 +4,7 @@ import { ContentPage } from '@/components/content/ContentPage';
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
   description:
-    'The terms that apply when you shop with Humble Subscription Hub.',
+    'The terms that apply when you shop with Humble Store BD.',
 };
 
 export default function TermsPage() {
@@ -12,7 +12,7 @@ export default function TermsPage() {
     <ContentPage
       pageKey="terms"
       title="Terms & Conditions"
-      subtitle="By ordering from Humble Subscription Hub you agree to the terms below."
+      subtitle="By ordering from Humble Store BD you agree to the terms below."
       updated="1 November 2026"
       sections={[
         {
